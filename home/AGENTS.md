@@ -1,6 +1,8 @@
 # enigma homepage notes and artwork
 
-Read the root and `src/AGENTS.md` before changing the website. The owner asked
+Before any website work, go up one directory (`cd ..`) and read the
+[main Website Products rules](../AGENTS.md), then the
+[shared app rules](../src/AGENTS.md). The owner asked
 for a native Next.js route in the existing app, rather than a standalone server.
 
 - The running site is http://127.0.0.1:3001/home, started with `npm run dev` from

@@ -1,8 +1,40 @@
 # Website Products: project context for agents
 
-Last updated: 12 November 2026. Read this first, then open only the files relevant
+Last updated: 27 November 2026. Read this first, then open only the files relevant
 to the task. Keep this file current when architecture, features or setup change.
 Read any nested `AGENTS.md` before editing its project.
+
+## Rule 1. Use Breeze as the model for every maintained website
+
+Before starting work on any website, read this product guide first, then the
+website's own `AGENTS.md`. Check the current implementation and operating guide
+in [Breeze](projects/breeze-web/AGENTS.md) for the feature you are changing.
+
+- Use the same features, admin workflows, tools, provider setup, and maintenance
+  procedures across sites. Keep each client's branding, content, credentials,
+  approved users, and storage scoped to that client.
+- Follow Breeze unless a specific website requirement calls for a difference.
+  Record the requirement, the exception, and why it is needed in that site's
+  `AGENTS.md` so the next maintainer can tell it was intentional.
+- Treat a change to a shared convention as a product change. Update Breeze and
+  the relevant starter files, apply and verify it across the affected websites,
+  and record any pending rollout or site-specific exception.
+- When a change affects what clients see or how they use the website, identify
+  who needs an update and prepare a short explanation for the owner to approve
+  before contacting clients.
+
+For example, Breeze documents how to configure a domain-restricted Resend
+sending key directly in Vercel Production. Follow the same setup on other sites
+with their own credentials. See [Breeze email login](projects/breeze-web/docs/CMS-EMAIL-LOGIN.md).
+
+## Navigation in every Next.js website
+
+Use `Link` from `next/link` for links to another page in the same Next.js app,
+including menus, logos, cards, breadcrumbs, and links such as `/team#members`.
+Use native anchors for same-page fragments, external destinations, email, phone,
+and file downloads. Apply this convention to starter templates and HTML-to-React
+generators. For CMS-editable destinations, choose the link type from the current
+href so an editor can change a page link to an external destination.
 
 ## What this business and app do
 
@@ -11,12 +43,22 @@ Macedonia. This root workspace is the business hub. Each client website keeps it
 own project folder, content, styles, CMS and deployment. `projects/breeze-web/` is the first
 client project; the shared Next.js app now runs from this workspace root. Dashboard
 source is in `src/admin/` and public website source is in `src/website/`.
-`projects/extreme-bike-team/` is a separate Next.js 16 / React 19 / TypeScript starter on
-port 3002 with its own Git repository, ignored by the root repository. It follows
-Breeze's folder structure and reuses its rich text editor in a minimal local-only
-draft/preview/publish CMS. Its `.data/cms.sqlite` is independent of Breeze and the
-business dashboard. Production editing is disabled; hosted email-code login,
-storage and deployment remain unconfigured. No business records were created.
+`projects/extreme-bike-team/` is a separate Next.js 16 / React 19 / TypeScript site on
+port 3002 with its own Git repository, ignored by the root repository. The supplied
+`martin-cvetkovski-website/` delivery is preserved; its 11 pages now have native
+React routes, galleries, sliders, team profiles and the park map. Its adapted
+Breeze-style CMS has 12 documents, versioned drafts/publications, an image library,
+private responsive previews, delivery retry and email-code/session implementation.
+Its Our team page has Team Members (default) and Club Members tabs, with independent
+admin editing and up/down/top/bottom ordering. Club Members has three explicitly
+fictional sample riders with generated portraits. Team schema v2 and migration
+0011 preserve existing members/publications; v2 empty lists stay empty.
+`npm run dev` in that project starts Next plus its independent local D1/R2 Worker
+on 8792. Active data is under `workers/cms/.wrangler/`; the old `.data/cms.sqlite`
+history and its verified backup are preserved. The official domain serves the admin
+sign-in form and has a dedicated production Worker, D1 database and R2 bucket.
+As of 27 November 2026, production login email delivery is pending. See
+[Extreme CMS setup](projects/extreme-bike-team/docs/CMS-SETUP.md).
 Read its own `AGENTS.md` and `docs/WEBSITE.md` before changing it.
 The owner's public one-page
 studio website uses the working brand **enigma** and the approved public email
@@ -415,7 +457,21 @@ whether an integration is connected. No Payoneer integration is implemented.
   sign-in after this release. Existing sessions consume no code attempts; session
   database outages fail closed. Migrations 0007/0008/0009 are applied locally.
   Hosted rollout requires migrations and
-  the updated Worker before Next; deployment and real email delivery are pending.
+  the updated Worker before Next; hosted deployment completed on 15 November.
+  Local delivery failures were traced to the Resend template still being Draft.
+  Its expiry wording was corrected to ten minutes, it was published with a private
+  backup, and the owner confirmed a fresh code reached Inbox.
+  The canonical routes are now `/admin`, `/admin/login` and `/admin/preview`;
+  legacy `/admin-test` paths redirect to them with queries preserved. The owner
+  chose `https://www.breezehc.com/admin` for the client. Shared live-origin code
+  and Worker configuration now pin that exact www domain, with focused origin
+  rejection tests. After renewed provider sign-in, a verified production backup
+  preceded migrations 0005-0009, the matching Worker and Next release, exact www
+  origin settings and a new independent Production auth secret. Live HTTP checks
+  passed and the owner confirmed successful genuine client-domain sign-in.
+  Existing content counts and credentials were preserved. See
+  `projects/breeze-web/docs/CMS-CUSTOM-DOMAIN-ADMIN.md`.
+  The login-only client guide is `output/pdf/admin_manual_breeze-login.pdf`.
 
   Independent review on 9 November reproduced logout session replay, unbound
   requests locking another inbox, and allowlist enumeration via resend responses.

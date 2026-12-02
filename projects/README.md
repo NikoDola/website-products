@@ -18,6 +18,7 @@ existing project manifests. Use `--dry-run` to inspect the destination first.
 The generator does not initialize Git. Add `--register` only when actual business
 client/site records should be created in the central dashboard.
 
-Read each project's `AGENTS.md` before working on it. Keep Git operations inside
+Start with the [main Website Products rules](../AGENTS.md), then read the
+selected project's `AGENTS.md`. Keep Git operations inside
 the intended project. Moving these local folders does not change their GitHub
 remote URLs or the Root Directory setting of their independent Vercel projects.

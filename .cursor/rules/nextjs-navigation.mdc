@@ -1,0 +1,8 @@
+---
+description: Internal page navigation in every Next.js website in this workspace
+alwaysApply: true
+---
+
+Follow the navigation convention in the workspace AGENTS.md for every Next.js
+website. Render internal page links with `Link` from `next/link`, for example
+`<Link href="/team">Our team</Link>`. Apply the same rule to generated JSX.
